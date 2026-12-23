@@ -1,0 +1,391 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foodie's Hub | Delicious Food</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #fffaf5;
+    color: #333;
+}
+
+header {
+    background: #202020;
+    color: white;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    color: #ff9f1c;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: #ff9f1c;
+}
+
+.hero {
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+    padding: 60px 8%;
+    background: linear-gradient(90deg, #0009, #0002),
+    url("https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1600")
+    center/cover;
+    color: white;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.hero h1 {
+    font-size: 52px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    background: #ff9f1c;
+    color: #222;
+    padding: 13px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #ffb84d;
+}
+
+section {
+    padding: 65px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 35px;
+}
+
+.section-title span {
+    color: #ff9f1c;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.feature {
+    background: white;
+    padding: 25px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000012;
+}
+
+.feature h3 {
+    margin: 12px 0;
+    color: #e67e00;
+}
+
+.menu-buttons {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.menu-buttons button {
+    margin: 5px;
+    padding: 10px 20px;
+    border: 1px solid #ff9f1c;
+    background: white;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.menu-buttons button.active,
+.menu-buttons button:hover {
+    background: #ff9f1c;
+    color: white;
+}
+
+.food-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.food-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 15px #00000015;
+    text-align: center;
+    padding-bottom: 20px;
+}
+
+.food-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.food-card h3 {
+    margin: 15px 0 8px;
+}
+
+.food-card p {
+    color: #e67e00;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.about {
+    background: #fff0dc;
+    text-align: center;
+}
+
+.about p {
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+.contact {
+    text-align: center;
+}
+
+.contact p {
+    margin: 12px;
+}
+
+footer {
+    background: #202020;
+    color: white;
+    text-align: center;
+    padding: 22px;
+}
+
+#cart-count {
+    color: #ff9f1c;
+    font-weight: bold;
+}
+
+@media(max-width: 650px) {
+    header {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav {
+        text-align: center;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 7px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero {
+        min-height: 400px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Foodie's Hub</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="#menu">Cart (<span id="cart-count">0</span>)</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Enjoy Delicious Food Every Day!</h1>
+        <p>
+            Welcome to Foodie's Hub. Enjoy fresh, tasty and
+            delicious food with your friends and family.
+        </p>
+        <a href="#menu" class="btn">Explore Menu</a>
+    </div>
+</section>
+
+<section>
+    <h2 class="section-title">Why Choose <span>Us?</span></h2>
+
+    <div class="features">
+        <div class="feature">
+            <h2>🍕</h2>
+            <h3>Fresh Food</h3>
+            <p>Fresh and quality ingredients in every meal.</p>
+        </div>
+
+        <div class="feature">
+            <h2>🚚</h2>
+            <h3>Fast Service</h3>
+            <p>Quick and friendly service for our customers.</p>
+        </div>
+
+        <div class="feature">
+            <h2>⭐</h2>
+            <h3>Best Taste</h3>
+            <p>Delicious food that makes every moment special.</p>
+        </div>
+    </div>
+</section>
+
+<section id="menu">
+    <h2 class="section-title">Our <span>Menu</span></h2>
+
+    <div class="menu-buttons">
+        <button class="active" onclick="filterFood('all', this)">All</button>
+        <button onclick="filterFood('pizza', this)">Pizza</button>
+        <button onclick="filterFood('burger', this)">Burger</button>
+        <button onclick="filterFood('drinks', this)">Drinks</button>
+    </div>
+
+    <div class="food-container">
+
+        <div class="food-card" data-category="pizza">
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600" alt="Pizza">
+            <h3>Cheese Pizza</h3>
+            <p>₹199</p>
+            <button class="btn" onclick="addToCart('Cheese Pizza')">Add to Cart</button>
+        </div>
+
+        <div class="food-card" data-category="burger">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600" alt="Burger">
+            <h3>Classic Burger</h3>
+            <p>₹149</p>
+            <button class="btn" onclick="addToCart('Classic Burger')">Add to Cart</button>
+        </div>
+
+        <div class="food-card" data-category="pizza">
+            <img src="https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=600" alt="Veg Pizza">
+            <h3>Veg Pizza</h3>
+            <p>₹179</p>
+            <button class="btn" onclick="addToCart('Veg Pizza')">Add to Cart</button>
+        </div>
+
+        <div class="food-card" data-category="burger">
+            <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433a?w=600" alt="Cheese Burger">
+            <h3>Cheese Burger</h3>
+            <p>₹169</p>
+            <button class="btn" onclick="addToCart('Cheese Burger')">Add to Cart</button>
+        </div>
+
+        <div class="food-card" data-category="drinks">
+            <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600" alt="Cold Drink">
+            <h3>Cold Drink</h3>
+            <p>₹59</p>
+            <button class="btn" onclick="addToCart('Cold Drink')">Add to Cart</button>
+        </div>
+
+        <div class="food-card" data-category="drinks">
+            <img src="https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?w=600" alt="Fresh Juice">
+            <h3>Fresh Juice</h3>
+            <p>₹89</p>
+            <button class="btn" onclick="addToCart('Fresh Juice')">Add to Cart</button>
+        </div>
+
+    </div>
+</section>
+
+<section class="about" id="about">
+    <h2 class="section-title">About <span>Us</span></h2>
+
+    <p>
+        Foodie's Hub is a simple food website made for food lovers.
+        Our aim is to provide delicious food, great taste and a
+        wonderful experience. We believe good food brings people
+        together. Thank you for visiting Foodie's Hub!
+    </p>
+</section>
+
+<section class="contact" id="contact">
+    <h2 class="section-title">Contact <span>Us</span></h2>
+
+    <p>📍 Rajkot, Gujarat, India</p>
+    <p>📧 foodieshub@example.com</p>
+    <p>📞 +91 98765 43210</p>
+</section>
+
+<footer>
+    <p>© 2026 Foodie's Hub | All Rights Reserved</p>
+    <p>Made with ❤️ for Food Lovers</p>
+</footer>
+
+<script>
+let cartCount = 0;
+
+function addToCart(foodName) {
+    cartCount++;
+    document.getElementById("cart-count").innerText = cartCount;
+    alert(foodName + " added to cart!");
+}
+
+function filterFood(category, button) {
+    let cards = document.querySelectorAll(".food-card");
+    let buttons = document.querySelectorAll(".menu-buttons button");
+
+    buttons.forEach(btn => btn.classList.remove("active"));
+    button.classList.add("active");
+
+    cards.forEach(card => {
+        if (category === "all" || card.dataset.category === category) {
+            card.style.display = "block";
+        } else {
+            card.style.display = "none";
+        }
+    });
+}
+</script>
+
+</body>
+</html>
